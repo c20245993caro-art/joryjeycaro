@@ -15,7 +15,7 @@
                 </p>
             </div>
 
-            <form id="contactForm" class="light-card card p-6">
+            <form action="/api/contact" method="POST" id="contactForm" class="light-card card p-6">
 
                 <label for="name" class="font-black">
                     YOUR NAME
@@ -52,6 +52,19 @@
                     placeholder="Write your message..."
                     class="mt-3 w-full border-2 border-red-600 p-4"></textarea>
 
+                    <div class="honeypot" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+        />
+    </div>
+
+   
+
                 <button type="submit"
                     class="btn-primary mt-4 w-full border-2 border-red-600">
                     SUBMIT
@@ -61,21 +74,14 @@
 
             </form>
         </section>
-
-<script>
-    const contactForm = document.querySelector("#contactForm");
-    const status = document.querySelector("#status");
-
-    contactForm?.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const name = contactForm.elements.namedItem("name")?.value.trim();
-
-        if (status) {
-            status.textContent = `Thanks, ${name}! Your message is ready.`;
-        }
-
-        contactForm.reset();
-    });
-</script>
+<style>
+    .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+</style>
 
