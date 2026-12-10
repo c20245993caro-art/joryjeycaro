@@ -1,4 +1,20 @@
-# Astro Starter Kit: Minimal
+# Jory Jey Caro Portfolio
+
+## Gmail setup
+
+The contact form sends through Resend to `CONTACT_TO_EMAIL`.
+
+1. Add a real Resend API key to `RESEND_API_KEY`.
+2. Set `CONTACT_TO_EMAIL` to the inbox that should receive messages.
+3. Optionally set `CONTACT_FROM_EMAIL` to a verified sender address.
+
+```env
+RESEND_API_KEY=re_your_real_api_key
+CONTACT_TO_EMAIL=20245993.caro@csav.edu.ph
+CONTACT_FROM_EMAIL=Jory Jey Caro <onboarding@resend.dev>
+```
+
+Before deploying, add all three variables to the hosting provider. `onboarding@resend.dev` is only for testing and requires a verified sending domain for reliable production delivery.
 
 ```sh
 npm create astro@latest -- --template minimal
